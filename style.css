@@ -1,0 +1,358 @@
+/* ==========================================================================
+   PALETA CÁLIDA, SUAVE Y ELEGANTE (Warm Minimalist)
+   ========================================================================== */
+:root {
+    --bg-main: #fcfbfa;
+    /* Crema de fondo ultra suave */
+    --bg-surface: #f4f0eb;
+    /* Tono lino para barras laterales */
+    --bg-card: #ffffff;
+    /* Blanco puro para destacar tarjetas */
+
+    --text-dark: #3c3836;
+    /* Marrón carbón suave para texto (menos agresivo que el negro) */
+    --text-muted: #8c857b;
+    /* Tono sepia apagado para descripciones */
+
+    /* Acentos del diseño */
+    --accent-warm: #d4a373;
+    /* Crema tostado / Café con leche suave */
+    --accent-sage: #a3b19b;
+    /* Verde musgo sutil */
+
+    /* Estados de ocupación */
+    --soft-green: #e2ecc8;
+    /* Fondo verde pastel */
+    --text-green: #556b2f;
+    /* Texto verde olivo */
+    --soft-red: #fcdbd8;
+    /* Fondo coral / rojo pastel muy estético */
+    --text-red: #b84a39;
+    /* Texto terracota suave */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-image: url(./img/coffee-background.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: var(--text-dark);
+    height: 100vh;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+.app-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100vh;
+}
+
+.sidebar {
+    background-color: var(--bg-surface);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    border-right: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.brand h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+}
+
+.brand .subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* PESTAÑAS DE NAVEGACIÓN */
+.nav-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-weight: 500;
+}
+
+.tab-btn:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+    color: var(--text-dark);
+}
+
+.tab-btn.active {
+    background-color: var(--accent-warm);
+    color: white;
+}
+
+/* ÁREA DE CONTENIDO */
+.content-area {
+    padding: 3rem;
+    overflow-y: auto;
+}
+
+.section-header {
+    margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+    font-size: 1.75rem;
+    font-weight: 500;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.35rem;
+}
+
+/* CONTROL DINÁMICO DE VISIBILIDAD DE PESTAÑAS */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ==========================================================================
+   DISEÑO EXCLUSIVO DEL MAPA DE MESAS (Elegante y Visual)
+   ========================================================================== */
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.table-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 4px 15px rgba(140, 133, 123, 0.05);
+    /* Sombra difuminada muy suave */
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease;
+}
+
+.table-card:hover {
+    transform: translateY(-2px);
+}
+
+.table-badge {
+    font-size: 0.75rem;
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+}
+
+.table-number {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.table-user {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ESTADO OBLIGATORIO: Libre vs Ocupado (Rojo/Coral Suave) */
+.table-card.status-free .table-user {
+    background-color: var(--soft-green);
+    color: var(--text-green);
+}
+
+.table-card.status-occupied .table-user {
+    background-color: var(--soft-red);
+    color: var(--text-red);
+    font-weight: 500;
+}
+
+.table-time {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   DISEÑO DETALLADO DEL MENÚ DE CAFETERÍA
+   ========================================================================== */
+.menu-sections-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.menu-category h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    padding-bottom: 0.5rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+.menu-item {
+    background-color: var(--bg-card);
+    padding: 1.25rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.01);
+}
+
+.menu-details {
+    flex-grow: 1;
+}
+
+.menu-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.menu-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+}
+
+.menu-price {
+    font-weight: 600;
+    color: var(--accent-warm);
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.btn-add {
+    background-color: var(--bg-surface);
+    color: var(--text-dark);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background-color: var(--accent-warm);
+    color: white;
+}
+
+/* ==========================================================================
+   CATÁLOGO COMPLEMENTARIO Y MISCELÁNEOS
+   ========================================================================== */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.book-card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.book-card.blocked {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.book-badge {
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.book-badge.available {
+    color: var(--text-green);
+}
+
+.book-badge.sold-out {
+    color: var(--text-red);
+}
+
+.btn-action {
+    background: var(--accent-warm);
+    border: none;
+    color: white;
+    padding: 0.5rem;
+    width: 100%;
+    border-radius: 6px;
+    margin-top: 1rem;
+    cursor: pointer;
+}
+
+.billing-container {
+    max-width: 500px;
+}
+
+.client-billing-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.detail-row.total {
+    font-weight: bold;
+    color: var(--text-dark);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 0.5rem;
+}
+
+hr {
+    border: none;
+    margin: 1rem 0;
+}

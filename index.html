@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro & Café — Sistema de Gestión</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Moka & Letras</h2>
+                <span class="subtitle">Gestión Interna</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="mesas">🪑 Mapa de Mesas</button>
+                <button class="tab-btn" data-tab="catalogo">📚 Catálogo</button>
+                <button class="tab-btn" data-tab="cafeteria">☕ Menú Cafetería</button>
+                <button class="tab-btn" data-tab="facturacion">💳 Cuentas</button>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="mesas" class="tab-content active">
+                <header class="section-header">
+                    <h2>Plano de la Biblioteca</h2>
+                    <p>Monitoreo visual de disponibilidad de espacios en tiempo real</p>
+                </header>
+
+                <div class="map-grid">
+                    <div class="table-card status-free">
+                        <div class="table-badge">Individual</div>
+                        <span class="table-number">Mesa 01</span>
+                        <div class="table-user">✨ Disponible</div>
+                    </div>
+
+                    <div class="table-card status-occupied">
+                        <div class="table-badge">Doble</div>
+                        <span class="table-number">Mesa 02</span>
+                        <div class="table-user">👤 Carlos Mendoza</div>
+                        <div class="table-time">⏱️ 1h 45m</div>
+                    </div>
+
+                    <div class="table-card status-free">
+                        <div class="table-badge">Grupal</div>
+                        <span class="table-number">Mesa 03</span>
+                        <div class="table-user">✨ Disponible</div>
+                    </div>
+
+                    <div class="table-card status-occupied">
+                        <div class="table-badge">Individual</div>
+                        <span class="table-number">Mesa 04</span>
+                        <div class="table-user">👤 Sara Valdéz</div>
+                        <div class="table-time">⏱️ 0h 30m</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="catalogo" class="tab-content">
+                <header class="section-header">
+                    <h2>Catálogo de Libros</h2>
+                    <p>Inventario general de ejemplares (Límite de 4 por lector)</p>
+                </header>
+                <div class="books-grid">
+                    <article class="book-card">
+                        <div class="book-badge available">Disponible (5)</div>
+                        <h3 class="book-title">El Aleph</h3>
+                        <p class="book-author">Jorge Luis Borges</p>
+                        <button class="btn-action">Asignar a Mesa</button>
+                    </article>
+                    <article class="book-card blocked">
+                        <div class="book-badge sold-out">Bloqueado / Sin Stock</div>
+                        <h3 class="book-title">Ficciones</h3>
+                        <p class="book-author">Jorge Luis Borges</p>
+                        <button class="btn-action" disabled>Agotado</button>
+                    </article>
+                </div>
+            </section>
+
+            <section id="cafeteria" class="tab-content">
+                <header class="section-header">
+                    <h2>Menú de la Casa</h2>
+                    <p>Especialidades en café artesanal y repostería para acompañar la lectura</p>
+                </header>
+
+                <div class="menu-sections-container">
+                    <div class="menu-category">
+                        <h3>☕ Especialidades de Café</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="menu-details">
+                                    <h4>Espresso Americano</h4>
+                                    <p class="menu-desc">Granos de altura con notas de chocolate.</p>
+                                </div>
+                                <span class="menu-price">Q20.00</span>
+                                <button class="btn-add">+</button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-details">
+                                    <h4>Flat White</h4>
+                                    <p class="menu-desc">Doble shot de espresso con leche texturizada fina.</p>
+                                </div>
+                                <span class="menu-price">Q26.00</span>
+                                <button class="btn-add">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category">
+                        <h3>🍰 Repostería Artesanal</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="menu-details">
+                                    <h4>Cheesecake de Frutos Rojos</h4>
+                                    <p class="menu-desc">Base crujiente de galleta con salsa natural ácida.</p>
+                                </div>
+                                <span class="menu-price">Q35.00</span>
+                                <button class="btn-add">+</button>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-details">
+                                    <h4>Croissant de Almendras</h4>
+                                    <p class="menu-desc">Hojaldre de mantequilla horneado por la mañana.</p>
+                                </div>
+                                <span class="menu-price">Q22.00</span>
+                                <button class="btn-add">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="facturacion" class="tab-content">
+                <header class="section-header">
+                    <h2>Cuentas Activas</h2>
+                    <p>Resumen analítico por mesa asignada</p>
+                </header>
+                <div class="billing-container">
+                    <div class="client-billing-card">
+                        <h3>Mesa 02 — Carlos Mendoza</h3>
+                        <div class="detail-row"><span>Libros Activos (Máx 4):</span><strong>3 / 4</strong></div>
+                        <div class="detail-row"><span>Tiempo transcurrido:</span><span>1.75 horas</span></div>
+                        <div class="detail-row"><span>Consumo de Cafetería:</span><span>Q55.00</span></div>
+                        <hr>
+                        <div class="detail-row total"><span>Total Actual:</span><span>Q81.25</span></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
